@@ -1,0 +1,81 @@
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="user-select: none;">
+        <h3>TELEFONOS</h3>
+        <div class="d-flex gap-2">
+            <div class="input-group input-group-sm" style="width: 160px;">
+                <span class="input-group-text bg-info text-white">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text" class="form-control" placeholder="Buscar marca" [(ngModel)]="filtro.marca"
+                    (ngModelChange)="filtrarTelefonos()">
+            </div>
+
+            <div class="input-group input-group-sm" style="width: 180px;">
+                <span class="input-group-text bg-warning text-white">
+                    <i class="bi bi-tags"></i>
+                </span>
+                <input type="text" class="form-control" placeholder="Buscar categoría" [(ngModel)]="filtro.categoria"
+                    (ngModelChange)="filtrarTelefonos()">
+            </div>
+
+            <input type="number" class="form-control form-control-sm" placeholder="ID" [(ngModel)]="idBusqueda"
+                style="width: 90px;">
+
+            <button class="btn btn-outline-primary" (click)="buscar()">Buscar</button>
+
+            <button class="btn btn-success" (click)="guardar()"> GUARDAR TELEFONO </button>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body" style="user-select: none;">
+            <table class="table table-hover align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th (click)="ordenarTelefonos('id')">
+                            ID
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='id' && sortDirection==='asc', 'bi-caret-down-fill':
+                             sortColumn==='id' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarTelefonos('marca')">
+                            MARCA
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='marca' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='marca' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarTelefonos('categoria')">
+                            CATEGORIA
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='categoria' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='categoria' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarTelefonos('precio')">
+                            PRECIO
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='precio' && sortDirection==='asc','bi-caret-down-fill': 
+                            sortColumn==='precio' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(cel of telefonos; track cel.id){
+                    <tr>
+                        <td> {{cel.id}} </td>
+                        <td> {{cel.marca}} </td>
+                        <td> {{cel.categoria}} </td>
+                        <td> {{cel.precio | currency: 'MXN':'symbol':'1.2-2'}} </td>
+                        <td>
+                            <button class="btn btn-lg btn-outline-warning btn-sm" (click)="editar(cel)">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm" (click)="eliminar(cel.id)">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    }@empty{
+                    <td class="text-center" colspan="5"> No hay productos registrados. </td>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

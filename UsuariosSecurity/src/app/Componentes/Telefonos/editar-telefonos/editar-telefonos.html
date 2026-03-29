@@ -1,0 +1,35 @@
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow p-4" style="width: 400px user-select none;">
+        <h3 class="text-center mb-4"> NUEVO TELEFONO </h3>
+
+        <form (ngSubmit)="editar()">
+
+            <div class="mb-3">
+                <label class="form-label"> ID del Telefono: </label>
+                <input type="number" class="form-control" [(ngModel)]="telefono.id" name="id" readonly>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label"> Marca: </label>
+                <input type="text" class="form-control" [(ngModel)]="telefono.marca" name="marca" required>
+            </div>            
+
+            <div class="mb-3">
+                <label class="form-label"> Categoria: </label>
+                <input type="text" class="form-control" [(ngModel)]="telefono.categoria" name="categoria" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label"> Precio: </label>
+                <input type="number" class="form-control" [(ngModel)]="telefono.precio" name="precio" required>
+            </div>
+
+            <button class="btn btn-warning w-100 mb-2" type="submit">
+                <i class="bi bi-pencil-square me-2"></i> ACTUALIZAR 
+            </button>
+            <button class="btn btn-outline-secondary w-100" (click)="cancelar()">
+                <i class="bi bi-x-circle me-2"></i> CANCELAR
+            </button>
+        </form>
+    </div>
+</div>

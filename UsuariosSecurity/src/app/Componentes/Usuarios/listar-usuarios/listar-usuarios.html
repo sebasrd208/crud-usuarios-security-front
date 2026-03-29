@@ -1,0 +1,54 @@
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="user-select: none;">
+        <h3>USUARIOS</h3>
+
+        <div class="d-flex gap-2">
+            <button class="btn btn-outline-primary" (click)="regresar()">REGRESAR</button>
+            <button class="btn btn-success" (click)="guardar()"> GUARDAR USUARIO </button>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body" style="user-select: none;">
+            <table class="table table-hover align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th (click)="ordenarUsuarios('id')">
+                            ID
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='id' && sortDirection==='asc',
+                            'bi-caret-down-fill': sortColumn==='id' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarUsuarios('username')">
+                            NOMBRE
+                            <i class="bi" [ngClass]="{'bi-caret-up-fill': sortColumn==='username' && sortDirection==='asc',
+                            'bi-caret-down-fill': sortColumn==='username' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th (click)="ordenarUsuarios('rol')">
+                            ROL
+                            <i class="bi" [ngClass]="{
+                            'bi-caret-up-fill': sortColumn==='rol' && sortDirection==='asc',
+                            'bi-caret-down-fill': sortColumn==='rol' && sortDirection==='desc'}"></i>
+                        </th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(user of usuarios; track user.id){
+                    <tr>
+                        <td> {{user.id}} </td>
+                        <td> {{user.username}} </td>
+                        <td> {{user.rol}} </td>
+                        <td>
+                            <button class="btn btn-lg btn-outline-warning btn-sm" (click)="editar(user)">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    }@empty{
+                    <td class="text-center" colspan="5"> No hay productos registrados. </td>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
